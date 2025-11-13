@@ -45,13 +45,13 @@ public class GameRender {
         FontMetrics fm = g2d.getFontMetrics();
         String title = "БИТВА ДРОЇДІВ";
         int titleWidth = fm.stringWidth(title);
-        g2d.drawString(title, (width - titleWidth) / 2, 60);  // ← виправлено: ділимо на 2, а не на 6
+        g2d.drawString(title, (width - titleWidth) / 2, 60);  
     }
 
     private void drawGameStatus(Graphics2D g2d, String status, int height) {
         g2d.setColor(Color.YELLOW);
         g2d.setFont(new Font("Arial", Font.BOLD, 20));
-        g2d.drawString("Статус: " + status, 30, height - 15);  // ← Статус тепер ВНИЗУ
+        g2d.drawString("Статус: " + status, 30, height - 15);  
     }
 
     private void drawInstructions(Graphics2D g2d, GameState state, int height) {
@@ -65,13 +65,13 @@ public class GameRender {
                 "SHIFT - Блокувати" :
                 "Перезарядка блоку... " + (state.getBlockCooldown() / 10 + 1) + "с";
 
-        g2d.drawString(attackInstruction, 30, height - 100);  // ← стало -100 (вище)
-        g2d.drawString(blockInstruction, 30, height - 75);    // ← стало -75 (вище)
+        g2d.drawString(attackInstruction, 30, height - 100);  
+        g2d.drawString(blockInstruction, 30, height - 75);   
 
         if (state.isPlayerBlocking()) {
             g2d.setColor(Color.CYAN);
             g2d.setFont(new Font("Arial", Font.BOLD, 16));
-            g2d.drawString("БЛОК АКТИВНИЙ!", 30, height - 50);  // ← стало -50 (вище)
+            g2d.drawString("БЛОК АКТИВНИЙ!", 30, height - 50);  
         }
     }
 
@@ -109,4 +109,5 @@ public class GameRender {
         textWidth = fm.stringWidth(restartText);
         g2d.drawString(restartText, (width - textWidth) / 2, height / 2 + 100);
     }
+
 }
